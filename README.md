@@ -1173,4 +1173,4 @@ The broader lesson is methodological: with free data and careful engineering it 
 
 **Disclaimer.** This project is independent research for educational purposes. All results are backtested historical simulations, not live trading, and are subject to the data limitations described above. Past performance is not indicative of future results. Nothing in this repository is investment advice or a recommendation to trade any instrument.
 
-**Author.** Navon Shapurkar
+**Author.** Navon Isaac Shapurkar
