@@ -94,6 +94,7 @@ Momentum · Carry · Value · Skewness · Hedging pressure · Time-series moment
 | `07_ml_factor_timing.ipynb` | **ML extension:** walk-forward ML and factor-momentum timing of the six factor portfolios by market regime |
 | `08_ml_commodity_selection.ipynb` | **ML extension:** commodity-level ML learning which factor signals work in each commodity's own regime |
 | `commodity_factor_investing_carousel.pdf` | Nine-page summary of the research (referenced as **Page 1 to Page 9** below) |
+| `reports/` | Finished outputs from the notebooks: `figures/` (analysis charts), `tables/` (CSV result tables) and `linkedin/` (the nine summary pages as images) |
 
 The repository deliberately contains **no data and no separate source files**. Every Python module is written to disk by the notebooks themselves through `%%writefile` cells, so running the six notebooks in order recreates the entire codebase (`src/commodity_factors/`), the cached data (`data/`) and every output (`reports/`).
 
