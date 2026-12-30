@@ -96,9 +96,10 @@ Momentum · Carry · Value · Skewness · Hedging pressure · Time-series moment
 | `07_ml_factor_timing.ipynb` | **ML extension:** walk-forward ML and factor-momentum timing of the six factor portfolios by market regime |
 | `08_ml_commodity_selection.ipynb` | **ML extension:** commodity-level ML learning which factor signals work in each commodity's own regime |
 | `commodity_factor_investing_carousel.pdf` | Nine-page summary of the research (referenced as **Page 1 to Page 9** below) |
+| `data/raw/` | The raw data behind the published results: eight files from Yahoo, EIA, CFTC, FRED and AQR (see [Data credits](#17-data-credits-and-disclaimer)) |
 | `reports/` | Finished outputs from the notebooks: `figures/` (analysis charts), `tables/` (CSV result tables) and `linkedin/` (the nine summary pages as images) |
 
-The repository deliberately contains **no data and no separate source files**. Every Python module is written to disk by the notebooks themselves through `%%writefile` cells, so running the six notebooks in order recreates the entire codebase (`src/commodity_factors/`), the cached data (`data/`) and every output (`reports/`).
+The repository deliberately contains **no separate source files**. Every Python module is written to disk by the notebooks themselves through `%%writefile` cells, so running the six notebooks in order recreates the entire codebase (`src/commodity_factors/`), the cached data (`data/`) and every output (`reports/`).
 
 ### 2.2 Requirements
 
@@ -120,6 +121,8 @@ pip install numpy pandas pyarrow requests yfinance python-dotenv matplotlib open
 
 Total runtime is roughly 10 to 20 minutes, dominated by the EIA (about 20 requests) and CFTC (11 annual files) downloads. All downloads are cached as Parquet, so later runs are fast.
 
+**Using the saved data.** `data/raw/` holds the exact downloads behind the published results. Copy that folder into your project folder before you start, and set `REFRESH = False` in notebook 01. The notebooks then load these files instead of downloading new ones.
+
 **Data vintage.** The results in this README use data downloaded on 19 October 2026 (Yahoo prices to 16 October 2026, last complete month September 2026). Re-running later extends the sample automatically: the code always cuts to the last complete month. Numbers will therefore change slightly with new data and any vendor revisions.
 
 ### 2.4 Folder structure created by the notebooks
@@ -134,7 +137,7 @@ project/
 │   ├── ml.py  ml_commodity.py   # ML extension (notebooks 07 and 08)
 │   └── data/  base.py  yahoo.py  eia.py  quality.py  cleaning.py  cftc.py  macro.py
 ├── data/
-│   ├── raw/                     # vendor downloads (Yahoo, EIA, CFTC, FRED, AQR); git-ignored
+│   ├── raw/                     # vendor downloads (Yahoo, EIA, CFTC, FRED, AQR); a saved copy is included
 │   └── processed/               # clean prices, returns, signals, factor returns, regimes; git-ignored
 └── reports/
     ├── figures/                 # analysis charts
@@ -1169,7 +1172,7 @@ The broader lesson is methodological: with free data and careful engineering it 
 
 ## 17. Data credits and disclaimer
 
-**Data credits.** Energy futures prices: U.S. Energy Information Administration (EIA). Positioning: U.S. Commodity Futures Trading Commission (CFTC), Commitments of Traders. Macro series: Federal Reserve Bank of St. Louis (FRED). Validation factors: AQR Capital Management, LLC, AQR Data Library, used under its terms of use. Futures and index prices: Yahoo Finance. No vendor data is redistributed in this repository; the notebooks download it directly from each source.
+**Data credits.** Energy futures prices: U.S. Energy Information Administration (EIA). Positioning: U.S. Commodity Futures Trading Commission (CFTC), Commitments of Traders. Macro series: Federal Reserve Bank of St. Louis (FRED). Validation factors: AQR Capital Management, LLC, AQR Data Library, used under its terms of use. Futures and index prices: Yahoo Finance. The files in `data/raw/` are included only so the results can be checked. They belong to these providers and stay subject to their terms. The MIT License covers the code, not the data.
 
 **Disclaimer.** This project is independent research for educational purposes. All results are backtested historical simulations, not live trading, and are subject to the data limitations described above. Past performance is not indicative of future results. Nothing in this repository is investment advice or a recommendation to trade any instrument.
 
