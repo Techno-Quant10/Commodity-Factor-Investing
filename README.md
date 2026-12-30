@@ -18,6 +18,8 @@ Momentum · Carry · Value · Skewness · Hedging pressure · Time-series moment
 
 ## Headline result
 
+<img src="reports/linkedin/02_headline_result.png" alt="Multi-factor portfolio against the commodity market" width="520">
+
 > **Individually, commodity factors were statistically fragile in 2002 to 2026. Combined, they were robustly significant.**
 > A pre-specified, equal-risk blend of all six factors earned a **Sharpe ratio of 0.71 (Newey-West t = 3.91)** with a **maximum drawdown of −14%**, against 0.63 and −39% for an equal-weight commodity portfolio, and a correlation of only **0.12** with that market. It is the only result in the study that clears the t > 3 hurdle proposed for new factors.
 
